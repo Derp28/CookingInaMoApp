@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Digital Cookbook</string>
+    <string name="cookinginamo">CookingInaMo</string>
+    <string name="welcome_back">Welcome back!</string>
+    <string name="remembered_profile_picture">Remembered profile picture</string>
+    <string name="is_this_not_your_profile_login_to_a_new_account">Is this not your profile? Login to a new account</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="remember_me">Remember me</string>
+    <string name="login">Login</string>
+    <string name="don_t_have_an_account">Don\'t have an account?</string>
+    <string name="register">Register</string>
+
+</resources>
