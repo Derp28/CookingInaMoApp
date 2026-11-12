@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Main app colors -->
+    <color name="purple_80">#D0BCFF</color>
+    <color name="purple_grey_80">#CCC2DC</color>
+    <color name="pink_80">#EFB8C8</color>
+
+    <color name="purple_40">#6650A4</color>
+    <color name="purple_grey_40">#625B71</color>
+    <color name="pink_40">#7D5260</color>
+
+    <!-- Cookbook theme colors -->
+    <color name="color_primary">#8B5E3C</color>
+    <color name="color_primary_dark">#65432C</color>
+    <color name="color_secondary">#D9A66F</color>
+
+    <color name="app_background">#FAF7F2</color>
+    <color name="text_primary">#29231F</color>
+    <color name="text_secondary">#756B63</color>
+    <color name="white">#FFFFFF</color>
+</resources>
