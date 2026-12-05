@@ -1,22 +1,24 @@
 package com.example.cookinginamoapp.ui
 
-import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
 import android.widget.*
+import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
 import com.example.cookinginamoapp.R
 import com.example.cookinginamoapp.data.DatabaseHelper
 import com.example.cookinginamoapp.data.Recipe
 
-class RecipeListActivity : Activity() {
+class RecipeListActivity : AppCompatActivity() {
 
     private lateinit var database: DatabaseHelper
     private lateinit var adapter: RecipeAdapter
     private lateinit var recipeList: ListView
-    private lateinit var tagSpinner: Spinner
+    private lateinit var tagChips: ChipGroup
     private lateinit var searchInput: EditText
 
     private var selectedTag = ""
@@ -25,11 +27,13 @@ class RecipeListActivity : Activity() {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_recipe_list)
+        findViewById<View>(R.id.headerPanel).applySystemBarInsets(top = true, bottom = false)
+        findViewById<View>(R.id.bottomBar).applySystemBarInsets(top = false, bottom = true)
 
         database = DatabaseHelper(this)
 
         recipeList = findViewById(R.id.recipeList)
-        tagSpinner = findViewById(R.id.tagSpinner)
+        tagChips = findViewById(R.id.tagChips)
         searchInput = findViewById(R.id.searchInput)
 
         adapter = RecipeAdapter(
@@ -92,36 +96,33 @@ class RecipeListActivity : Activity() {
     }
 
     private fun setupTagFilter() {
-        val tags = listOf("All tags") + database.getAllTags()
+        val allLabel = "All tags"
+        val tags = listOf(allLabel) + database.getAllTags()
 
-        tagSpinner.adapter = ArrayAdapter(
-            this,
-            android.R.layout.simple_spinner_dropdown_item,
-            tags
-        )
+        // If the selected tag no longer exists (e.g. its last recipe was deleted), fall back to "All tags"
+        if (selectedTag !in tags) selectedTag = ""
 
-        tagSpinner.setSelection(
-            tags.indexOf(selectedTag).coerceAtLeast(0),
-            false
-        )
+        tagChips.setOnCheckedStateChangeListener(null)
+        tagChips.removeAllViews()
 
-        tagSpinner.onItemSelectedListener =
-            object : AdapterView.OnItemSelectedListener {
+        tags.forEach { tag ->
+            val chip = layoutInflater.inflate(R.layout.item_chip, tagChips, false) as Chip
+            chip.id = View.generateViewId()
+            chip.text = tag
+            chip.isChecked =
+                if (selectedTag.isEmpty()) tag == allLabel else tag == selectedTag
+            tagChips.addView(chip)
+        }
 
-                override fun onNothingSelected(parent: AdapterView<*>?) {}
+        tagChips.setOnCheckedStateChangeListener { group, checkedIds ->
+            val chip = checkedIds.firstOrNull()?.let { group.findViewById<Chip>(it) }
 
-                override fun onItemSelected(
-                    parent: AdapterView<*>?,
-                    view: View?,
-                    position: Int,
-                    id: Long
-                ) {
-                    selectedTag =
-                        if (position == 0) "" else tags[position]
+            selectedTag =
+                if (chip == null || chip.text.toString() == allLabel) ""
+                else chip.text.toString()
 
-                    refreshRecipes()
-                }
-            }
+            refreshRecipes()
+        }
     }
 
     private fun refreshRecipes() {

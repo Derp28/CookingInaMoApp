@@ -1,7 +1,5 @@
 package com.example.cookinginamoapp.ui
 
-import android.app.Activity
-import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -9,10 +7,12 @@ import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.example.cookinginamoapp.R
 import com.example.cookinginamoapp.data.DatabaseHelper
 
-class RecipeDetailsActivity : Activity() {
+class RecipeDetailsActivity : AppCompatActivity() {
 
     private lateinit var database: DatabaseHelper
     private var recipeId = 0L
@@ -21,6 +21,7 @@ class RecipeDetailsActivity : Activity() {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_recipe_details)
+        findViewById<View>(R.id.screenRoot).applySystemBarInsets()
 
         database = DatabaseHelper(this)
 
@@ -83,13 +84,13 @@ class RecipeDetailsActivity : Activity() {
         if (recipe.imageUri != null) {
             photo.setImageURI(Uri.parse(recipe.imageUri))
         } else {
-            photo.setImageResource(android.R.drawable.ic_menu_gallery)
+            photo.setImageDrawable(null)
         }
     }
 
     private fun confirmDelete() {
 
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle("Delete recipe?")
             .setMessage(
                 "Are you sure you want to permanently delete this recipe?"

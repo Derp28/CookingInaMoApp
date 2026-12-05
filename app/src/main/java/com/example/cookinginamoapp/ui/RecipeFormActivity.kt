@@ -1,15 +1,16 @@
 package com.example.cookinginamoapp.ui
 
-import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import android.widget.*
+import androidx.appcompat.app.AppCompatActivity
 import com.example.cookinginamoapp.R
 import com.example.cookinginamoapp.data.DatabaseHelper
 import com.example.cookinginamoapp.data.Recipe
 
-class RecipeFormActivity : Activity() {
+class RecipeFormActivity : AppCompatActivity() {
 
     private lateinit var database: DatabaseHelper
 
@@ -22,6 +23,7 @@ class RecipeFormActivity : Activity() {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_recipe_form)
+        findViewById<View>(R.id.screenRoot).applySystemBarInsets()
 
         database = DatabaseHelper(this)
 

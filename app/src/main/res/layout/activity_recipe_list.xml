@@ -52,17 +52,24 @@
         </com.google.android.material.textfield.TextInputLayout>
     </LinearLayout>
 
-    <Spinner
-        android:id="@+id/tagSpinner"
+    <HorizontalScrollView
         android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp"
-        android:background="@drawable/bg_spinner"
-        android:popupBackground="?attr/colorSurfaceContainerHigh" />
+        android:scrollbars="none"
+        android:clipToPadding="false"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/tagChips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:singleLine="true"
+            app:singleSelection="true"
+            app:selectionRequired="true"
+            app:chipSpacingHorizontal="10dp" />
+    </HorizontalScrollView>
 
     <TextView
         android:id="@+id/emptyMessage"

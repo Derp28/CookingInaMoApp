@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.os.Environment
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
@@ -61,6 +62,7 @@ class RegisterActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)
+        findViewById<View>(R.id.screenRoot).applySystemBarInsets()
 
         database = UserDatabaseHelper(this)
 
@@ -148,19 +150,17 @@ class RegisterActivity : AppCompatActivity() {
         val confirmPassword = confirmPasswordInput.text.toString()
 
         if (!username.matches(Regex("^[A-Za-z0-9_]{3,20}$"))) {
-            usernameInput.error =
-                "Use 3–20 letters, numbers, or underscores."
+            usernameInput.showError("Use 3–20 letters, numbers, or underscores.")
             return
         }
 
         if (!PasswordUtils.isAcceptable(password)) {
-            passwordInput.error =
-                "Use at least 8 characters, including uppercase, lowercase, and a number."
+            passwordInput.showError("Use at least 8 characters, including uppercase, lowercase, and a number.")
             return
         }
 
         if (password != confirmPassword) {
-            confirmPasswordInput.error = "Passwords do not match."
+            confirmPasswordInput.showError("Passwords do not match.")
             return
         }
 
@@ -196,7 +196,7 @@ class RegisterActivity : AppCompatActivity() {
             finish()
 
         } catch (e: SQLiteConstraintException) {
-            usernameInput.error = "That username is already taken."
+            usernameInput.showError("That username is already taken.")
         } catch (e: Exception) {
             Toast.makeText(
                 this,

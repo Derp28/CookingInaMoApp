@@ -34,6 +34,7 @@ class LoginActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
+        findViewById<View>(R.id.screenRoot).applySystemBarInsets()
 
         database = UserDatabaseHelper(this)
         sessionManager = UserSessionManager(this)
@@ -156,7 +157,7 @@ class LoginActivity : AppCompatActivity() {
         val user = database.authenticate(username, password)
 
         if (user == null) {
-            passwordInput.error = "Incorrect username or password"
+            passwordInput.showError("Incorrect username or password")
 
             registerButton.backgroundTintList =
                 ColorStateList.valueOf(Color.parseColor("#B3261E"))
