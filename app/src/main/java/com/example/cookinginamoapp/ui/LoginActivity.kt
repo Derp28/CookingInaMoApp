@@ -34,6 +34,7 @@ class LoginActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
+
         findViewById<View>(R.id.screenRoot).applySystemBarInsets()
 
         database = UserDatabaseHelper(this)
@@ -61,6 +62,14 @@ class LoginActivity : AppCompatActivity() {
                 Intent(this, RegisterActivity::class.java)
             )
         }
+
+        // Open the password recovery screen.
+        findViewById<TextView>(R.id.forgotPasswordText)
+            .setOnClickListener {
+                startActivity(
+                    Intent(this, ForgotPasswordActivity::class.java)
+                )
+            }
 
         rememberedProfile.setOnClickListener {
             usernameInput.setText(rememberedName.text)
@@ -104,14 +113,20 @@ class LoginActivity : AppCompatActivity() {
 
         rememberedName.text = user.username
 
-        user.profileImageUri?.let {
+        if (user.profileImageUri != null) {
             try {
-                rememberedImage.setImageURI(android.net.Uri.parse(it))
+                rememberedImage.setImageURI(
+                    android.net.Uri.parse(user.profileImageUri)
+                )
             } catch (_: Exception) {
                 rememberedImage.setImageResource(
                     android.R.drawable.ic_menu_myplaces
                 )
             }
+        } else {
+            rememberedImage.setImageResource(
+                android.R.drawable.ic_menu_myplaces
+            )
         }
     }
 
@@ -128,7 +143,12 @@ class LoginActivity : AppCompatActivity() {
             passwordInput.setSelection(passwordInput.text.length)
         }
 
-        if (source?.getBooleanExtra(EXTRA_REGISTRATION_SUCCESS, false) == true) {
+        if (
+            source?.getBooleanExtra(
+                EXTRA_REGISTRATION_SUCCESS,
+                false
+            ) == true
+        ) {
             Toast.makeText(
                 this,
                 "Registration successful! You can now log in.",
@@ -136,7 +156,7 @@ class LoginActivity : AppCompatActivity() {
             ).show()
         }
 
-        // Remove the temporary password from the Intent after using it.
+        // Remove temporary credentials after prefill.
         source?.removeExtra(EXTRA_PREFILL_PASSWORD)
         source?.removeExtra(EXTRA_REGISTRATION_SUCCESS)
     }
@@ -157,10 +177,12 @@ class LoginActivity : AppCompatActivity() {
         val user = database.authenticate(username, password)
 
         if (user == null) {
-            passwordInput.showError("Incorrect username or password")
+            passwordInput.error = "Incorrect username or password"
 
             registerButton.backgroundTintList =
-                ColorStateList.valueOf(Color.parseColor("#B3261E"))
+                ColorStateList.valueOf(
+                    Color.parseColor("#B3261E")
+                )
 
             registerButton.text = "Register — Create an account"
 
@@ -181,6 +203,7 @@ class LoginActivity : AppCompatActivity() {
 
         val intent = Intent(this, RecipeListActivity::class.java)
         intent.putExtra("logged_in_user_id", user.id)
+
         startActivity(intent)
         finish()
     }

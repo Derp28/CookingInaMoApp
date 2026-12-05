@@ -23,4 +23,5 @@ dependencies {
     implementation("com.google.android.material:material:1.13.0")
     implementation("io.coil-kt:coil:2.7.0")
     implementation(libs.androidx.material3)
+    implementation("com.google.zxing:core:3.5.3")
 }

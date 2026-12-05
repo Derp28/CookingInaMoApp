@@ -9,6 +9,7 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
@@ -30,6 +31,7 @@ class RegisterActivity : AppCompatActivity() {
     private lateinit var confirmPasswordInput: EditText
     private lateinit var strengthText: TextView
     private lateinit var profileImage: ImageView
+    private lateinit var enableTotpCheckbox: CheckBox
 
     private var selectedPhotoUri: Uri? = null
     private var pendingCameraUri: Uri? = null
@@ -43,7 +45,7 @@ class RegisterActivity : AppCompatActivity() {
                         Intent.FLAG_GRANT_READ_URI_PERMISSION
                     )
                 } catch (_: Exception) {
-                    // The image can still be displayed during this session.
+                    // Image can still be displayed during this session.
                 }
 
                 selectedPhotoUri = uri
@@ -62,6 +64,7 @@ class RegisterActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)
+
         findViewById<View>(R.id.screenRoot).applySystemBarInsets()
 
         database = UserDatabaseHelper(this)
@@ -72,23 +75,31 @@ class RegisterActivity : AppCompatActivity() {
         strengthText = findViewById(R.id.passwordStrength)
         profileImage = findViewById(R.id.registerProfileImage)
 
-        findViewById<Button>(R.id.uploadPhotoButton).setOnClickListener {
-            galleryLauncher.launch(arrayOf("image/*"))
-        }
+        enableTotpCheckbox =
+            findViewById(R.id.enableTotpCheckbox)
 
-        findViewById<Button>(R.id.takePhotoButton).setOnClickListener {
-            openCamera()
-        }
+        findViewById<Button>(R.id.uploadPhotoButton)
+            .setOnClickListener {
+                galleryLauncher.launch(arrayOf("image/*"))
+            }
 
-        findViewById<Button>(R.id.createAccountButton).setOnClickListener {
-            register()
-        }
+        findViewById<Button>(R.id.takePhotoButton)
+            .setOnClickListener {
+                openCamera()
+            }
 
-        findViewById<Button>(R.id.cancelRegistrationButton).setOnClickListener {
-            finish()
-        }
+        findViewById<Button>(R.id.createAccountButton)
+            .setOnClickListener {
+                register()
+            }
+
+        findViewById<Button>(R.id.cancelRegistrationButton)
+            .setOnClickListener {
+                finish()
+            }
 
         passwordInput.addTextChangedListener(object : TextWatcher {
+
             override fun beforeTextChanged(
                 s: CharSequence?,
                 start: Int,
@@ -140,7 +151,6 @@ class RegisterActivity : AppCompatActivity() {
 
     private fun updatePasswordStrength(password: String) {
         val strength = PasswordUtils.getStrength(password)
-
         strengthText.text = "Password strength: $strength"
     }
 
@@ -150,53 +160,79 @@ class RegisterActivity : AppCompatActivity() {
         val confirmPassword = confirmPasswordInput.text.toString()
 
         if (!username.matches(Regex("^[A-Za-z0-9_]{3,20}$"))) {
-            usernameInput.showError("Use 3–20 letters, numbers, or underscores.")
+            usernameInput.error =
+                "Use 3–20 letters, numbers, or underscores."
             return
         }
 
         if (!PasswordUtils.isAcceptable(password)) {
-            passwordInput.showError("Use at least 8 characters, including uppercase, lowercase, and a number.")
+            passwordInput.error =
+                "Use at least 8 characters, including uppercase, lowercase, and a number."
             return
         }
 
         if (password != confirmPassword) {
-            confirmPasswordInput.showError("Passwords do not match.")
+            confirmPasswordInput.error = "Passwords do not match."
             return
         }
 
         try {
             val passwordHash = PasswordUtils.hashPassword(password)
 
-            database.registerUser(
+            // Create the account and retrieve its database ID.
+            val userId = database.registerUser(
                 username = username,
                 passwordHash = passwordHash,
                 profileImageUri = selectedPhotoUri?.toString()
             )
 
-            val loginIntent = Intent(this, LoginActivity::class.java).apply {
-                putExtra(
-                    LoginActivity.EXTRA_PREFILL_USERNAME,
-                    username
-                )
-                putExtra(
-                    LoginActivity.EXTRA_PREFILL_PASSWORD,
-                    password
-                )
-                putExtra(
-                    LoginActivity.EXTRA_REGISTRATION_SUCCESS,
-                    true
-                )
-                addFlags(
-                    Intent.FLAG_ACTIVITY_CLEAR_TOP or
-                            Intent.FLAG_ACTIVITY_SINGLE_TOP
-                )
+            if (enableTotpCheckbox.isChecked) {
+
+                // Continue to Google Authenticator setup.
+                val setupIntent = Intent(
+                    this,
+                    TotpSetupActivity::class.java
+                ).apply {
+                    putExtra("user_id", userId)
+                    putExtra("username", username)
+                }
+
+                startActivity(setupIntent)
+                finish()
+
+            } else {
+
+                // Existing registration flow.
+                val loginIntent = Intent(
+                    this,
+                    LoginActivity::class.java
+                ).apply {
+                    putExtra(
+                        LoginActivity.EXTRA_PREFILL_USERNAME,
+                        username
+                    )
+                    putExtra(
+                        LoginActivity.EXTRA_PREFILL_PASSWORD,
+                        password
+                    )
+                    putExtra(
+                        LoginActivity.EXTRA_REGISTRATION_SUCCESS,
+                        true
+                    )
+
+                    addFlags(
+                        Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                                Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    )
+                }
+
+                startActivity(loginIntent)
+                finish()
             }
 
-            startActivity(loginIntent)
-            finish()
-
         } catch (e: SQLiteConstraintException) {
-            usernameInput.showError("That username is already taken.")
+            usernameInput.error = "That username is already taken."
+
         } catch (e: Exception) {
             Toast.makeText(
                 this,

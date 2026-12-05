@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Set Up Google Authenticator"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Scan this QR code using Google Authenticator."
+            android:textSize="15sp"
+            android:gravity="center"
+            android:layout_marginBottom="20dp" />
+
+        <ImageView
+            android:id="@+id/totpQrCode"
+            android:layout_width="260dp"
+            android:layout_height="260dp"
+            android:contentDescription="Authenticator QR Code"
+            android:scaleType="fitCenter" />
+
+        <TextView
+            android:id="@+id/totpSecretText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Manual setup key"
+            android:gravity="center"
+            android:textSize="14sp"
+            android:padding="12dp" />
+
+        <EditText
+            android:id="@+id/totpCodeInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter 6-digit code"
+            android:inputType="number"
+            android:maxLength="6"
+            android:gravity="center"
+            android:textSize="20sp"
+            android:layout_marginTop="16dp" />
+
+        <Button
+            android:id="@+id/verifyTotpButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Verify and Enable"
+            android:layout_marginTop="20dp" />
+
+        <Button
+            android:id="@+id/cancelTotpButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cancel"
+            android:layout_marginTop="8dp" />
+
+    </LinearLayout>
+
+</ScrollView>

@@ -10,6 +10,14 @@
         android:theme="@style/Theme.CookingInaMoApp">
 
         <activity
+            android:name=".ui.TotpSetupActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.ForgotPasswordActivity"
+            android:exported="false" />
+
+        <activity
             android:name="com.example.cookinginamoapp.ui.RecipeDetailsActivity"
             android:exported="false" />
 
@@ -32,6 +40,8 @@
         <activity
             android:name="com.example.cookinginamoapp.MainActivity"
             android:exported="true">
+
+
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

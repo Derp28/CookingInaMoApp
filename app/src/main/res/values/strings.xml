@@ -12,5 +12,8 @@
     <string name="login">Login</string>
     <string name="don_t_have_an_account">Don\'t have an account?</string>
     <string name="register">Register</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="set_up_google_authenticator_for_password_recovery_optional">Set up Google Authenticator for password recovery (optional)</string>
+    <string name="back_to_login">Back to Login</string>
 
 </resources>

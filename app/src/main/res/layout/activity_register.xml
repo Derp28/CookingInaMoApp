@@ -138,12 +138,20 @@
             android:text="Create Account"
             android:layout_marginTop="24dp" />
 
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/enableTotpCheckbox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/set_up_google_authenticator_for_password_recovery_optional"
+            android:textColor="?attr/colorOnSurface"
+            android:layout_marginTop="20dp" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/cancelRegistrationButton"
             style="@style/Widget.CIM.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Back to Login"
+            android:text="@string/back_to_login"
             android:layout_marginTop="8dp" />
 
     </LinearLayout>
