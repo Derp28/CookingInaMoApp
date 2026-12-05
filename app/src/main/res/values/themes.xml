@@ -1,24 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.CookingInaMoApp"
-        parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.CookingInaMoApp" parent="Theme.Material3.DayNight.NoActionBar">
 
-        <item name="colorPrimary">@color/color_primary</item>
-        <item name="colorPrimaryVariant">@color/color_primary_dark</item>
-        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimary">@color/terracotta</item>
+        <item name="colorOnPrimary">@color/cream</item>
+        <item name="colorPrimaryContainer">@color/peach_soft</item>
+        <item name="colorOnPrimaryContainer">@color/ink</item>
 
-        <item name="colorSecondary">@color/color_secondary</item>
-        <item name="colorSecondaryVariant">@color/color_primary_dark</item>
-        <item name="colorOnSecondary">@color/text_primary</item>
+        <item name="colorSecondary">@color/peach</item>
+        <item name="colorOnSecondary">@color/ink</item>
+        <item name="colorSecondaryContainer">@color/peach</item>
+        <item name="colorOnSecondaryContainer">@color/ink</item>
 
-        <item name="android:colorBackground">@color/app_background</item>
-        <item name="android:statusBarColor">@color/color_primary_dark</item>
-        <item name="android:navigationBarColor">@color/color_primary_dark</item>
+        <item name="colorTertiary">@color/terracotta_text</item>
+        <item name="colorOnTertiary">@color/cream</item>
 
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="android:fontFamily">sans</item>
+        <item name="android:colorBackground">@color/cream</item>
+        <item name="colorOnBackground">@color/ink</item>
+        <item name="colorSurface">@color/cream_surface</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorSurfaceVariant">@color/peach_soft</item>
+        <item name="colorOnSurfaceVariant">@color/terracotta_text</item>
+        <item name="colorOutline">@color/outline_brown</item>
+        <item name="colorError">@color/error_red</item>
 
+        <!-- Without these, dialogs/menus pick up Material's default purple tint -->
+        <item name="colorSurfaceContainerLowest">@color/white</item>
+        <item name="colorSurfaceContainerLow">@color/cream_surface</item>
+        <item name="colorSurfaceContainer">@color/cream_container</item>
+        <item name="colorSurfaceContainerHigh">@color/peach_soft</item>
+        <item name="colorSurfaceContainerHighest">@color/peach_deeper</item>
+
+        <!-- targetSdk 36 is edge-to-edge: system bars are transparent, so use dark icons on cream -->
+        <item name="android:windowLightStatusBar">true</item>
+
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="fontFamily">@font/nunito</item>
+
+        <item name="shapeAppearanceSmallComponent">@style/Shape.CIM.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/Shape.CIM.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/Shape.CIM.Large</item>
+
+        <!-- Every <Button> in the app becomes a branded pill automatically -->
+        <item name="materialButtonStyle">@style/Widget.CIM.Button</item>
     </style>
 
 </resources>

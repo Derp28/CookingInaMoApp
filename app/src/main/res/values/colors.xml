@@ -1,21 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Main app colors -->
+    <!-- Brand palette, sampled from the Cooking Ina Mo logo -->
+    <color name="terracotta">#D75A31</color>       <!-- logo tile -->
+    <color name="terracotta_deep">#C94F23</color>  <!-- "Ina Mo" banner lettering -->
+    <color name="terracotta_text">#A8401B</color>  <!-- darker shade: passes 4.5:1 for small text on cream -->
+    <color name="cream">#FFF3E6</color>
+    <color name="cream_surface">#FFFAF4</color>
+    <color name="cream_container">#FFF6EC</color>
+    <color name="peach">#FCBB6D</color>
+    <color name="peach_soft">#FBE3CC</color>
+    <color name="peach_deeper">#F6D8BC</color>
+    <color name="ink">#3B1F14</color>
+    <color name="ink_soft">#7A5A4A</color>
+    <color name="outline_brown">#A9785C</color>
+    <color name="error_red">#B3261E</color>
+
+    <!-- Dark theme -->
+    <color name="night_bg">#2A140D</color>
+    <color name="night_surface">#3A1E14</color>
+    <color name="night_container">#43241A</color>
+    <color name="night_container_high">#4D2B20</color>
+    <color name="night_container_highest">#5A3326</color>
+    <color name="night_secondary_container">#5A2B1B</color>
+    <color name="night_variant">#4A2A1E</color>
+    <color name="night_error">#F2B8B5</color>
+
+    <!-- Old names kept as aliases so nothing that still references them breaks -->
+    <color name="color_primary">@color/terracotta</color>
+    <color name="color_primary_dark">@color/terracotta_deep</color>
+    <color name="color_secondary">@color/peach</color>
+    <color name="app_background">@color/cream</color>
+    <color name="text_primary">@color/ink</color>
+    <color name="text_secondary">@color/ink_soft</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Default Android Studio template colours (unused, kept from your file) -->
     <color name="purple_80">#D0BCFF</color>
     <color name="purple_grey_80">#CCC2DC</color>
     <color name="pink_80">#EFB8C8</color>
-
     <color name="purple_40">#6650A4</color>
     <color name="purple_grey_40">#625B71</color>
     <color name="pink_40">#7D5260</color>
-
-    <!-- Cookbook theme colors -->
-    <color name="color_primary">#8B5E3C</color>
-    <color name="color_primary_dark">#65432C</color>
-    <color name="color_secondary">#D9A66F</color>
-
-    <color name="app_background">#FAF7F2</color>
-    <color name="text_primary">#29231F</color>
-    <color name="text_secondary">#756B63</color>
-    <color name="white">#FFFFFF</color>
 </resources>

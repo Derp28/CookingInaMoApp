@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/screenRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="@color/app_background">
+    android:background="?android:attr/colorBackground">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -15,104 +17,151 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Recipe Information"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:textColor="@color/text_primary" />
+            android:textAppearance="@style/TextAppearance.CIM.Headline" />
 
-        <ImageView
-            android:id="@+id/recipePhoto"
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="190dp"
-            android:layout_marginTop="12dp"
-            android:scaleType="centerCrop"
-            android:src="@android:drawable/ic_menu_gallery"
-            android:contentDescription="Recipe photo" />
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_photo_slot">
 
-        <Button
+            <ImageView
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_restaurant"
+                android:importantForAccessibility="no" />
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/recipePhoto"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/Shape.CIM.Large"
+                android:contentDescription="Recipe photo" />
+        </FrameLayout>
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/choosePhotoButton"
+            style="@style/Widget.CIM.Button.Tonal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:text="Choose Finished-Dish Photo" />
 
-        <EditText
-            android:id="@+id/recipeNameInput"
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.CIM.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Recipe name"
-            android:inputType="textCapSentences" />
+            android:layout_marginTop="16dp"
+            android:hint="Recipe name">
 
-        <EditText
-            android:id="@+id/descriptionInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Recipe description"
-            android:inputType="textCapSentences|textMultiLine"
-            android:minLines="2" />
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/recipeNameInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-        <EditText
-            android:id="@+id/prepTimeInput"
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.CIM.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="Recipe description">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/descriptionInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minLines="2" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.CIM.TextInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:hint="Preparation time (minutes)"
-            android:inputType="number" />
+            app:startIconDrawable="@drawable/ic_schedule">
 
-        <TextView
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/prepTimeInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.CIM.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Ingredients (one per line)"
-            android:textStyle="bold"
-            android:layout_marginTop="12dp" />
+            android:layout_marginTop="12dp"
+            android:hint="Ingredients"
+            app:helperText="One per line"
+            app:helperTextEnabled="true">
 
-        <EditText
-            android:id="@+id/ingredientsInput"
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/ingredientsInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minLines="4" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.CIM.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Enter ingredients..."
-            android:gravity="top"
-            android:inputType="textCapSentences|textMultiLine"
-            android:minLines="4" />
+            android:layout_marginTop="12dp"
+            android:hint="Instructions"
+            app:helperText="One step per line"
+            app:helperTextEnabled="true">
 
-        <TextView
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/instructionsInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minLines="5" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.CIM.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Instructions (one step per line)"
-            android:textStyle="bold"
-            android:layout_marginTop="12dp" />
+            android:layout_marginTop="12dp"
+            android:hint="Tags"
+            app:helperText="Separate with commas, e.g. Breakfast, Dessert, Filipino"
+            app:helperTextEnabled="true">
 
-        <EditText
-            android:id="@+id/instructionsInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter cooking instructions..."
-            android:gravity="top"
-            android:inputType="textCapSentences|textMultiLine"
-            android:minLines="5" />
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/tagsInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Tags (separate with commas)"
-            android:textStyle="bold"
-            android:layout_marginTop="12dp" />
-
-        <EditText
-            android:id="@+id/tagsInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Breakfast, Dessert, Filipino" />
-
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/saveRecipeButton"
+            style="@style/Widget.CIM.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Save Recipe"
-            android:layout_marginTop="20dp" />
+            android:layout_marginTop="24dp" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/cancelButton"
+            style="@style/Widget.CIM.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Cancel" />
+            android:text="Cancel"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp" />
 
     </LinearLayout>
 </ScrollView>

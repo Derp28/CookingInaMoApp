@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/screenRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/app_background"
+    android:background="?android:attr/colorBackground"
     android:fillViewport="true">
 
     <LinearLayout
@@ -15,62 +17,91 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Create Your Account"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:textColor="@color/color_primary"
+            android:textAppearance="@style/TextAppearance.CIM.Headline"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="12dp"
             android:layout_marginBottom="20dp" />
 
-        <ImageView
-            android:id="@+id/registerProfileImage"
+        <FrameLayout
             android:layout_width="120dp"
             android:layout_height="120dp"
             android:layout_gravity="center_horizontal"
-            android:src="@android:drawable/ic_menu_camera"
-            android:scaleType="centerCrop"
-            android:contentDescription="Your profile picture" />
+            android:background="@drawable/bg_photo_slot_circle">
 
-        <Button
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_person"
+                android:importantForAccessibility="no" />
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/registerProfileImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/Shape.CIM.Circle"
+                android:contentDescription="Your profile picture" />
+        </FrameLayout>
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/uploadPhotoButton"
+            style="@style/Widget.CIM.Button.Tonal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Upload Profile Picture"
-            android:layout_marginTop="12dp" />
+            android:layout_marginTop="16dp" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/takePhotoButton"
+            style="@style/Widget.CIM.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Take a Photo" />
+            android:text="Take a Photo"
+            android:layout_marginTop="8dp" />
 
-        <EditText
-            android:id="@+id/registerUsername"
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.CIM.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Create username"
-            android:inputType="text"
-            android:maxLength="20"
-            android:autofillHints="newUsername"
             android:layout_marginTop="20dp"
-            android:padding="14dp" />
+            android:hint="Create username"
+            app:counterEnabled="true"
+            app:counterMaxLength="20"
+            app:startIconDrawable="@drawable/ic_person">
 
-        <EditText
-            android:id="@+id/registerPassword"
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/registerUsername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text"
+                android:maxLength="20"
+                android:autofillHints="newUsername" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.CIM.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:hint="Create password"
-            android:inputType="textPassword"
-            android:autofillHints="newPassword"
-            android:layout_marginTop="12dp"
-            android:padding="14dp" />
+            app:endIconMode="password_toggle">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/registerPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPassword"
+                android:autofillHints="newPassword" />
+        </com.google.android.material.textfield.TextInputLayout>
 
         <TextView
             android:id="@+id/passwordStrength"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Password strength: No password"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/colorOnSurface"
+            android:alpha="0.75"
             android:textSize="14sp"
             android:layout_marginTop="6dp" />
 
@@ -78,30 +109,38 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Use at least 8 characters, including uppercase, lowercase, and a number."
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/colorOnSurface"
+            android:alpha="0.75"
             android:textSize="12sp"
             android:layout_marginTop="4dp" />
 
-        <EditText
-            android:id="@+id/confirmPassword"
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.CIM.TextInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Confirm password"
-            android:inputType="textPassword"
-            android:autofillHints="newPassword"
             android:layout_marginTop="12dp"
-            android:padding="14dp" />
+            android:hint="Confirm password"
+            app:endIconMode="password_toggle">
 
-        <Button
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/confirmPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPassword"
+                android:autofillHints="newPassword" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/createAccountButton"
+            style="@style/Widget.CIM.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Create Account"
-            android:layout_marginTop="24dp"
-            android:backgroundTint="@color/color_primary" />
+            android:layout_marginTop="24dp" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/cancelRegistrationButton"
+            style="@style/Widget.CIM.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Back to Login"
