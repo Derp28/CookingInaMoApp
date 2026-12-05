@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.CookingInaMoApp" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <item name="colorPrimary">@color/peach</item>
+        <item name="colorOnPrimary">@color/ink</item>
+        <item name="colorPrimaryContainer">@color/terracotta</item>
+        <item name="colorOnPrimaryContainer">@color/cream</item>
+
+        <item name="colorSecondary">@color/terracotta</item>
+        <item name="colorOnSecondary">@color/cream</item>
+        <item name="colorSecondaryContainer">@color/night_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/cream</item>
+
+        <item name="colorTertiary">@color/peach</item>
+        <item name="colorOnTertiary">@color/ink</item>
+
+        <item name="android:colorBackground">@color/night_bg</item>
+        <item name="colorOnBackground">@color/cream</item>
+        <item name="colorSurface">@color/night_surface</item>
+        <item name="colorOnSurface">@color/cream</item>
+        <item name="colorSurfaceVariant">@color/night_variant</item>
+        <item name="colorOnSurfaceVariant">@color/peach</item>
+        <item name="colorOutline">@color/outline_brown</item>
+        <item name="colorError">@color/night_error</item>
+
+        <item name="colorSurfaceContainerLowest">@color/night_bg</item>
+        <item name="colorSurfaceContainerLow">@color/night_surface</item>
+        <item name="colorSurfaceContainer">@color/night_container</item>
+        <item name="colorSurfaceContainerHigh">@color/night_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/night_container_highest</item>
+
+        <item name="android:windowLightStatusBar">false</item>
+
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="fontFamily">@font/nunito</item>
+
+        <item name="shapeAppearanceSmallComponent">@style/Shape.CIM.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/Shape.CIM.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/Shape.CIM.Large</item>
+
+        <item name="materialButtonStyle">@style/Widget.CIM.Button</item>
+    </style>
+
+</resources>

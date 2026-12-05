@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ===== Shapes (the app icon is a squircle, so everything is generously rounded) ===== -->
+    <style name="Shape.CIM.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+    <style name="Shape.CIM.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+    <style name="Shape.CIM.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+    <style name="Shape.CIM.Pill" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+    <style name="Shape.CIM.Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- ===== Text ===== -->
+    <style name="TextAppearance.CIM.Headline" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">@font/pacifico_regular</item>
+        <item name="fontFamily">@font/pacifico_regular</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+    <!-- 22sp script is not "large text", so it uses the darker tertiary colour for contrast -->
+    <style name="TextAppearance.CIM.Section" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/pacifico_regular</item>
+        <item name="fontFamily">@font/pacifico_regular</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">?attr/colorTertiary</item>
+    </style>
+    <style name="TextAppearance.CIM.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="fontFamily">@font/nunito</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <!-- ===== Buttons ===== -->
+    <style name="Widget.CIM.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="fontFamily">@font/nunito</item>
+        <item name="shapeAppearance">@style/Shape.CIM.Pill</item>
+    </style>
+    <style name="Widget.CIM.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="fontFamily">@font/nunito</item>
+        <item name="backgroundTint">?attr/colorSecondaryContainer</item>
+        <item name="android:textColor">?attr/colorOnSecondaryContainer</item>
+        <item name="iconTint">?attr/colorOnSecondaryContainer</item>
+        <item name="shapeAppearance">@style/Shape.CIM.Pill</item>
+    </style>
+    <style name="Widget.CIM.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/nunito</item>
+        <item name="fontFamily">@font/nunito</item>
+        <item name="strokeColor">?attr/colorTertiary</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="android:textColor">?attr/colorTertiary</item>
+        <item name="iconTint">?attr/colorTertiary</item>
+        <item name="shapeAppearance">@style/Shape.CIM.Pill</item>
+    </style>
+    <style name="Widget.CIM.Button.Danger" parent="Widget.CIM.Button.Outlined">
+        <item name="strokeColor">?attr/colorError</item>
+        <item name="android:textColor">?attr/colorError</item>
+        <item name="iconTint">?attr/colorError</item>
+    </style>
+    <style name="Widget.CIM.Button.Favorite" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingLeft">0dp</item>
+        <item name="android:paddingRight">0dp</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="shapeAppearance">@style/Shape.CIM.Pill</item>
+    </style>
+
+    <!-- ===== Cards ===== -->
+    <style name="Widget.CIM.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
+        <item name="cardElevation">2dp</item>
+        <item name="cardUseCompatPadding">true</item>
+        <item name="shapeAppearance">@style/Shape.CIM.Medium</item>
+    </style>
+
+    <!-- ===== Text fields ===== -->
+    <style name="Widget.CIM.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">?attr/colorSurfaceContainerLow</item>
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+        <item name="boxStrokeWidth">1.5dp</item>
+        <item name="boxStrokeWidthFocused">2.5dp</item>
+    </style>
+    <!-- Cream pill search bar that sits on the terracotta header -->
+    <style name="Widget.CIM.TextInput.Search" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">@color/cream_surface</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">0dp</item>
+        <item name="boxCornerRadiusTopStart">28dp</item>
+        <item name="boxCornerRadiusTopEnd">28dp</item>
+        <item name="boxCornerRadiusBottomStart">28dp</item>
+        <item name="boxCornerRadiusBottomEnd">28dp</item>
+        <item name="hintTextColor">@color/ink_soft</item>
+        <item name="android:textColorHint">@color/ink_soft</item>
+        <item name="startIconTint">@color/ink_soft</item>
+    </style>
+
+    <!-- ===== Filter chip (used by the optional chip step) ===== -->
+    <style name="Widget.CIM.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_bg</item>
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="shapeAppearance">@style/Shape.CIM.Pill</item>
+    </style>
+
+</resources>
